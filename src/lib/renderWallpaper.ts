@@ -1,4 +1,4 @@
-import { encodeCode128, type Code128Subset } from './code128.ts';
+import { encodeCode39 } from './code39.ts';
 
 export interface ScreenPreset {
   id: 'iphone' | 'promax' | 'android';
@@ -62,7 +62,7 @@ export function computeWallpaperLayout(
   canvasHeight: number,
   measuredTextHeight?: number,
 ): WallpaperLayout {
-  let moduleWidth = Math.max(1, Math.floor((canvasWidth * 0.6) / moduleCount));
+  let moduleWidth = Math.max(1, Math.floor((canvasWidth * 0.72) / moduleCount));
 
   // Ensure at least 10 modules of quiet zone on both left and right sides.
   while (moduleWidth > 1 && (moduleCount + 20) * moduleWidth > canvasWidth) {
@@ -102,13 +102,13 @@ const MONO_FONT_FAMILY =
   'ui-monospace, "SF Mono", Menlo, "DejaVu Sans Mono", Consolas, monospace';
 
 /**
- * Renders a lossless, pixel-exact Code 128 barcode wallpaper PNG onto an offscreen canvas.
+ * Renders a lossless, pixel-exact Code 39 barcode wallpaper PNG onto an offscreen canvas.
  */
 export async function renderWallpaperPng(
   studentId: string,
   preset: ScreenPreset,
-): Promise<{ blob: Blob; layout: WallpaperLayout; subset: Code128Subset }> {
-  const encoded = encodeCode128(studentId);
+): Promise<{ blob: Blob; layout: WallpaperLayout; encodedText: string }> {
+  const encoded = encodeCode39(studentId);
 
   const canvas = document.createElement('canvas');
   canvas.width = preset.width;
@@ -184,5 +184,5 @@ export async function renderWallpaperPng(
     }, 'image/png');
   });
 
-  return { blob, layout, subset: encoded.subset };
+  return { blob, layout, encodedText: encoded.encodedText };
 }

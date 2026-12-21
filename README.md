@@ -2,7 +2,7 @@
 
 Live app: https://aleph7.github.io/embedpass/
 
-Minimal, client-side web app that generates pixel-exact, scannable ISO/IEC 15417 Code 128 student ID barcode phone wallpapers for AIT Embedded Systems classes. All encoding and PNG rendering run 100% locally in the browser.
+Minimal, client-side web app that generates pixel-exact, scannable ISO/IEC 16388 Code 39 student ID barcode phone wallpapers for AIT Embedded Systems classes (matching the official student ID card format: Code 39, `]A0`, no check digit). All encoding and PNG rendering run 100% locally in the browser.
 
 ## Local Development
 
